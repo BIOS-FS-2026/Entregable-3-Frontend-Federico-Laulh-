@@ -93,8 +93,8 @@ export function NuevaSeriePage({ modo = "crear" }: Props) {
       <form onSubmit={handleSubmit(submit)}>
         <label>Título<input {...register("titulo")} />{errors.titulo && <span className="error">{errors.titulo.message}</span>}</label>
         <label>Género<input {...register("genero")} />{errors.genero && <span className="error">{errors.genero.message}</span>}</label>
-        <label>Temporadas<input type="number" {...register("temporadas")} />{errors.temporadas && <span className="error">{errors.temporadas.message}</span>}</label>
-        <label>Año<input type="number" {...register("anio")} />{errors.anio && <span className="error">{errors.anio.message}</span>}</label>
+        <label>Temporadas<input className="number-input" type="number" inputMode="numeric" {...register("temporadas")} />{errors.temporadas && <span className="error">{errors.temporadas.message}</span>}</label>
+        <label>Año<input className="number-input" type="number" inputMode="numeric" {...register("anio")} />{errors.anio && <span className="error">{errors.anio.message}</span>}</label>
         <label>
           Plataforma
           <select {...register("plataformaId")} defaultValue="">
