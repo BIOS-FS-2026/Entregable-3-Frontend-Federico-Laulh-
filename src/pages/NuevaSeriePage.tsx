@@ -9,8 +9,12 @@ import type { Plataforma, Serie } from "../types";
 const schema = z.object({
   titulo: z.string().min(1, "El título es obligatorio"),
   genero: z.string().min(2, "El género es obligatorio"),
-  temporadas: z.coerce.number().int().positive("Debe ser un entero positivo"),
-  anio: z.coerce.number().int().min(1950).max(2030),
+  temporadas: z.coerce.number({
+    invalid_type_error: "Ingresa la cantidad de temporadas",
+  }).int("Debe ser un entero").positive("Debe ser un entero positivo"),
+  anio: z.coerce.number({
+    invalid_type_error: "Ingresa el año",
+  }).int("Debe ser un entero").min(1950, "El año debe ser desde 1950").max(2030, "El año debe ser hasta 2030"),
   plataformaId: z.coerce.number().int().positive("Selecciona una plataforma"),
 });
 
